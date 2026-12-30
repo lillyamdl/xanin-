@@ -1,0 +1,28 @@
+name: Build xanin.exe
+
+on:
+  workflow_dispatch:   # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write      # needed to create the Release
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install pynput PySide6 uiautomation pyinstaller
+
+      - name: Build the exe
+        run: pyinstaller --onefile --windowed --name xanin --icon xanin.ico --add-data "xanin.ico;." --collect-all uiautomation --collect-submodules pynput xanin.py
+
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.0.${{ github.run_number }}" dist/xanin.exe --title "xanin 1.0.${{ github.run_number }}" --notes "Download xanin.exe and open it." --target "${{ github.sha }}"
