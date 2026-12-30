@@ -1,45 +1,47 @@
 <div align="center">
 
-<img src="capa.png" alt="xanin banner" width="100%">
+<img src="docs/capa.png" alt="xanin banner" width="100%">
 
 <a href="https://git.io/typing-svg">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=B73468&center=true&vCenter=true&width=620&lines=%E2%8A%B9+Conhe%C3%A7a+o+xanin!+%CB%99%E1%B5%95%CB%99+%E2%8A%B9;Seu+companheiro+de+digita%C3%A7%C3%A3o;Vista%2C+d%C3%AA+um+nome+e+fa%C3%A7a+carinho" alt="Typing SVG">
 </a>
 
-✿ Um gatinho de desktop para Windows que será seu melhor amigo nas suas aventuras digitais ✿
+<img src="docs/icon.png" width="80" alt="xanin icon">
+
+*✿ Um gatinho de desktop para Windows que digita com você, dorme quando você sai e fecha os olhos quando você digita uma senha. ✿*
 
 [![Download](https://img.shields.io/badge/-Baixar_xanin.exe-B73468?style=for-the-badge&logo=github&logoColor=FFE3EE)](../../releases/latest)
 
-<img src="bow.svg" width="280" alt="Gatinho laranja de lacinho, digitando">
+<img src="docs/bow.svg" width="280" alt="Gatinho laranja de lacinho, digitando">
 
 </div>
 
 ---
 
-### ⋆ Roupinhas
+### ⋆ Guarda-roupa
 
 <div align="center">
 
 | Lacinho | Natal | São João |
 |:---:|:---:|:---:|
-| <img src="bow.svg" width="200" alt="Lacinho"> | <img src="christmas.svg" width="200" alt="Natal"> | <img src="saojoao.svg" width="200" alt="São João"> |
+| <img src="docs/bow.svg" width="200" alt="Lacinho"> | <img src="docs/christmas.svg" width="200" alt="Natal"> | <img src="docs/saojoao.svg" width="200" alt="São João"> |
 | **Halloween** | **Pelagem tricolor** | **Seu aniversário** |
-| <img src="halloween.svg" width="200" alt="Halloween"> | <img src="calico.svg" width="200" alt="Tricolor"> | <img src="birthday.svg" width="200" alt="Chapéu de aniversário"> |
+| <img src="docs/halloween.svg" width="200" alt="Halloween"> | <img src="docs/calico.svg" width="200" alt="Tricolor"> | <img src="docs/birthday.svg" width="200" alt="Chapéu de aniversário"> |
 
 </div>
 
 ### ⋆ Do seu jeitinho
 
--  Escolha a pelagem e as roupinhas
-- Dê um nome ao gatinho e escolha o tamanho e a transparência
-- Digite junto com ele mostrando as teclas apertadas
-- Coloque seu aniversário, no dia, você terá uma surpresa
-- Clique na cabeça para fazer carinho, ou segure para pegar e levar para onde você quiser
+- ✦ Escolha a pelagem e suas roupinhas
+- ✦ Dê um nome ao gatinho e escolha o tamanho e a transparência
+- ✦ Quando você digita ele digita também
+- ✦ Coloque seu aniversário e, no dia, você terá uma surpresa!
+- ✦ Clique na cabeça para fazer carinho, ou segure para pegar e levar para onde você quiser :D
 
 O painel abre pelo ícone perto do relógio ou pelo botão direito no gato.
 
 <div align="center">
-<img src="panel.png" width="640" alt="Desenho do painel de personalização">
+<img src="docs/panel.png" width="640" alt="Desenho do painel de personalização">
 </div>
 
 ### ⋆ Como instalar
