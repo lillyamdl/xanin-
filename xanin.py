@@ -3,16 +3,17 @@ import datetime
 import html
 import json
 import re
+import subprocess
 import sys
 import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, QByteArray, QRectF
+from PySide6.QtCore import Qt, QTimer, QByteArray, QRectF, QStandardPaths
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (QAbstractButton, QApplication, QButtonGroup, QFrame, QGridLayout,
-                               QHBoxLayout, QLabel, QLineEdit, QMenu, QPushButton,
+                               QHBoxLayout, QLabel, QLineEdit, QMenu, QMessageBox, QPushButton,
                                QStackedWidget, QSystemTrayIcon, QVBoxLayout, QWidget)
 
 import gatinho as g
@@ -174,6 +175,9 @@ class Xanin(g.Gatinho):
         salvar()
         self.painel.sincronizar()
 
+    def alternar(self):
+        self.setVisible(not self.isVisible())
+
     def montar_menu(self):
         menu = super().montar_menu()
         for acao in menu.actions():
@@ -186,6 +190,9 @@ class Xanin(g.Gatinho):
         primeiro = menu.actions()[0]
         menu.insertAction(primeiro, abrir)
         menu.insertSeparator(primeiro)
+        esconder = menu.addAction("Esconder o gatinho", self.alternar)
+        menu.insertAction(menu.actions()[-2], esconder)  # logo antes do "Fechar"
+        menu.addAction("Desinstalar o xanin…", desinstalar)
         return menu
 
 
@@ -453,6 +460,7 @@ class Painel(QWidget):
         col.addSpacing(10)
         pronto = QPushButton("Soltar o gatinho  ↗", objectName="soltar")
         pronto.clicked.connect(self.hide)
+        pronto.clicked.connect(lambda: self.gato.show())
         col.addWidget(pronto)
         self.miniaturas()
         self.sincronizar()
@@ -620,6 +628,26 @@ class Painel(QWidget):
         self.activateWindow()
 
 
+def desinstalar():
+    caixa = QMessageBox(QMessageBox.Question, "Desinstalar o xanin",
+                        "Apagar o xanin, seus atalhos e suas escolhas deste computador?")
+    sim = caixa.addButton("Desinstalar", QMessageBox.DestructiveRole)
+    caixa.setDefaultButton(caixa.addButton("Cancelar", QMessageBox.RejectRole))
+    caixa.exec()
+    if caixa.clickedButton() is not sim:
+        return
+    area = Path(QStandardPaths.writableLocation(QStandardPaths.DesktopLocation))
+    programas = Path(QStandardPaths.writableLocation(QStandardPaths.ApplicationsLocation))
+    for pasta in (area, programas, programas / "Startup"):
+        for atalho in pasta.glob("xanin*.lnk"):
+            atalho.unlink(missing_ok=True)
+    ARQUIVO.unlink(missing_ok=True)
+    if getattr(sys, "frozen", False):  # o .exe se apaga depois de fechar
+        subprocess.Popen(f'cmd /c ping -n 6 127.0.0.1 >nul & del /f /q "{sys.executable}"',
+                         cwd=str(Path.home()), creationflags=subprocess.CREATE_NO_WINDOW)
+    QApplication.quit()
+
+
 if __name__ == "__main__":
     if sys.platform == "win32":  # sem isto a barra de tarefas mostra o ícone do Python
         import ctypes
@@ -634,6 +662,10 @@ if __name__ == "__main__":
     gato.bandeja = QSystemTrayIcon(QIcon(ICONE), app)
     atalhos = QMenu()
     atalhos.addAction("Abrir o xanin", gato.painel.abrir)
+    ver = atalhos.addAction("Esconder o gatinho", gato.alternar)
+    atalhos.aboutToShow.connect(lambda: ver.setText("Esconder o gatinho" if gato.isVisible() else "Mostrar o gatinho"))
+    atalhos.addSeparator()
+    atalhos.addAction("Desinstalar o xanin…", desinstalar)
     atalhos.addAction("Fechar", app.quit)
     gato.bandeja.setContextMenu(atalhos)
     gato.bandeja.activated.connect(lambda m: m == QSystemTrayIcon.Trigger and gato.painel.abrir())
