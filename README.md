@@ -47,6 +47,8 @@ O painel abre pelo ícone perto do relógio ou pelo botão direito no gato.
 
 O app escuta teclado e mouse só para animar o gato. O que você digita nunca é salvo nem enviado. A única coisa gravada são suas escolhas (incluindo nome e aniversário, se você colocar), em `.xanin.json`, na sua pasta de usuário.
 
+### ⋆ Feito por: Lillya Maria Mélo (´▽`ʃ♡ƪ)
+
 ### ⋆ Feito com
 
 ![Python](https://img.shields.io/badge/-Python-4A1C35?style=for-the-badge&logo=python&logoColor=FFB3CC)
