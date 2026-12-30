@@ -621,6 +621,9 @@ class Painel(QWidget):
 
 
 if __name__ == "__main__":
+    if sys.platform == "win32":  # sem isto a barra de tarefas mostra o ícone do Python
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("xanin.app")
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)  # fechar o painel não fecha o gato
     app.setWindowIcon(QIcon(ICONE))
