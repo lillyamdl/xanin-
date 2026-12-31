@@ -509,10 +509,10 @@ class Painel(QWidget):
         self.textos()
 
     def textos(self):
-        nome = cfg["nome"] or "gatinho"
-        titulo, sub = ((f"Vista o {nome}", "Dê ao seu companheiro de tela um look só dele."),
-                       ("Escolha a pelagem", f"Qual combina mais com o {nome}?"),
-                       ("Do seu jeitinho", f"Ajuste como o {nome} aparece no seu desktop."))[self.pagina]
+        nome = cfg["nome"] or "o gatinho"  # nome próprio vai sem artigo
+        titulo, sub = ((f"Vista {nome}", "Dê ao seu companheiro de tela um look só dele."),
+                       ("Escolha a pelagem", f"Qual combina mais com {nome}?"),
+                       ("Do seu jeitinho", f"Ajuste como {nome} aparece no seu desktop."))[self.pagina]
         self.titulo.setText(titulo)
         self.sub.setText(sub)
 
